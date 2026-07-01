@@ -1,0 +1,1987 @@
+/* ---------------------------------------------------------
+   Meridian Portfolio Studio — presentation recovery layer
+   Loaded after styles.css to restore clear visual hierarchy.
+--------------------------------------------------------- */
+
+:root {
+    /* Reuse the established Meridian visual system from styles.css. */
+    --meridian-navy: var(--night, #102a43);
+    --meridian-navy-soft: var(--ink, #243f5e);
+    --meridian-ink: var(--ink, #172b40);
+    --meridian-muted: var(--ink-soft, #5f7186);
+    --meridian-line: var(--line, #dbe4ec);
+    --meridian-surface: var(--surface, #fffefa);
+    --meridian-surface-soft: var(--surface-muted, #f5f0e8);
+    --meridian-background: var(--canvas, #f5f0e8);
+    --meridian-gold: var(--gold, #c9942d);
+    --meridian-green: var(--mint, #28755f);
+    --meridian-coral: var(--coral, #b55345);
+    --meridian-blue: var(--blue, #2f6f9f);
+    --meridian-radius: var(--radius-lg, 16px);
+    --meridian-shadow: var(--shadow, 0 10px 28px rgba(16, 42, 67, 0.08));
+}
+
+body {
+    margin: 0;
+    color: var(--meridian-ink);
+}
+
+.review-page,
+.budget-page,
+.lifecycle-page,
+.brief-page,
+.intake-page,
+.audit-page {
+    width: min(1380px, 100%);
+    margin: 0 auto;
+    padding: 28px 32px 48px;
+    box-sizing: border-box;
+}
+
+.intake-header,
+.brief-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.review-header-actions,
+.brief-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.back-link {
+    color: var(--meridian-navy-soft);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--meridian-gold);
+}
+
+.intake-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--meridian-navy);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.intake-brand-mark {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--meridian-navy);
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.78rem;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.button-primary {
+    background: var(--meridian-navy);
+    color: #ffffff;
+}
+
+.button-primary:hover {
+    background: #071d31;
+}
+
+.button-secondary {
+    border-color: var(--meridian-line);
+    background: #ffffff;
+    color: var(--meridian-navy);
+}
+
+.button-secondary:hover {
+    border-color: var(--meridian-navy);
+    background: var(--meridian-surface-soft);
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--meridian-blue);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.page-footer {
+    margin-top: 28px;
+    color: var(--meridian-muted);
+    font-size: 0.73rem;
+    line-height: 1.55;
+    text-align: center;
+}
+
+/* ---------------------------------------------------------
+   Portfolio Review Board
+--------------------------------------------------------- */
+
+.review-page > section {
+    margin-bottom: 22px;
+}
+
+.review-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+    gap: 28px;
+    padding: 34px;
+    border-radius: var(--meridian-radius);
+    background: linear-gradient(
+        135deg,
+        rgba(47, 111, 159, 0.12),
+        rgba(255, 255, 255, 0.96) 48%
+    );
+    box-shadow: var(--meridian-shadow);
+}
+
+.review-hero h1,
+.budget-hero h1 {
+    margin: 10px 0 12px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.15rem, 4vw, 3.45rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.03;
+}
+
+.review-hero > div > p:last-child,
+.budget-hero > div > p:last-child {
+    max-width: 760px;
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+}
+
+.review-hero-note {
+    align-self: stretch;
+    padding: 22px;
+    border-radius: 13px;
+    background: var(--meridian-navy);
+    color: #ffffff;
+}
+
+.review-hero-note strong {
+    display: block;
+    margin-bottom: 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.review-hero-note p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.review-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.review-metric-card {
+    min-height: 135px;
+    padding: 18px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 13px;
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.review-metric-card p,
+.review-metric-card span {
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.7rem;
+    line-height: 1.45;
+}
+
+.review-metric-card p {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.review-metric-card strong {
+    display: block;
+    margin: 20px 0 8px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.review-project-list,
+.review-list {
+    display: grid;
+    gap: 16px;
+}
+
+.review-project-card,
+.review-card {
+    padding: 22px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 14px;
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.review-project-card h3,
+.review-card h3 {
+    margin: 12px 0 6px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+
+.review-project-card p,
+.review-card p {
+    color: var(--meridian-muted);
+    line-height: 1.55;
+}
+
+.review-details {
+    margin-top: 18px;
+    border-top: 1px solid var(--meridian-line);
+}
+
+.review-details summary {
+    padding-top: 16px;
+    color: var(--meridian-navy);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.review-details form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+    padding: 18px;
+    border-radius: 10px;
+    background: var(--meridian-surface-soft);
+}
+
+.review-details textarea,
+.review-details .form-field:last-of-type {
+    grid-column: 1 / -1;
+}
+
+/* ---------------------------------------------------------
+   Budget Scenario Planner
+--------------------------------------------------------- */
+
+.budget-page > section {
+    margin-bottom: 22px;
+}
+
+.budget-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+    gap: 28px;
+    padding: 34px;
+    border-radius: var(--meridian-radius);
+    background: linear-gradient(
+        135deg,
+        rgba(40, 117, 95, 0.12),
+        rgba(255, 255, 255, 0.96) 48%
+    );
+    box-shadow: var(--meridian-shadow);
+}
+
+.budget-hero-note {
+    padding: 22px;
+    border-radius: 13px;
+    background: var(--meridian-navy);
+    color: #ffffff;
+}
+
+.budget-hero-note-label {
+    display: block;
+    margin-bottom: 12px;
+    color: #e8c36f;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.budget-hero-note strong {
+    display: block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.14rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.budget-hero-note p {
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.budget-control-panel {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.8fr) minmax(420px, 1.2fr);
+    gap: 22px;
+    align-items: end;
+    padding: 24px;
+    border-radius: var(--meridian-radius);
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.budget-control-panel h2 {
+    margin: 8px 0 0;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.budget-form {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+}
+
+.budget-input-field {
+    flex: 1;
+    margin: 0;
+}
+
+.budget-form input {
+    width: 100%;
+    min-height: 40px;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--meridian-ink);
+    font: inherit;
+}
+
+.budget-control-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.77rem;
+}
+
+.budget-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.budget-metric-card {
+    min-height: 145px;
+    padding: 18px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 13px;
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.budget-metric-card p,
+.budget-metric-card span {
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.71rem;
+    line-height: 1.45;
+}
+
+.budget-metric-card p {
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.budget-metric-card strong {
+    display: block;
+    margin: 18px 0 8px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.9rem;
+    font-weight: 500;
+}
+
+.budget-content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.budget-panel {
+    padding: 24px;
+    border-radius: var(--meridian-radius);
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.budget-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.budget-panel-heading h2 {
+    margin: 7px 0 0;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    font-weight: 500;
+}
+
+.budget-project-list {
+    display: grid;
+    gap: 12px;
+}
+
+.budget-project-card {
+    padding: 17px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 12px;
+    background: var(--meridian-surface-soft);
+}
+
+.budget-project-card-muted {
+    background: #fbf7f5;
+}
+
+.budget-project-topline,
+.budget-project-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.budget-project-card h3 {
+    margin: 12px 0 5px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.budget-project-meta,
+.budget-project-reason {
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+.budget-project-details {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin: 14px 0 10px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.budget-project-details span {
+    color: var(--meridian-muted);
+    font-size: 0.69rem;
+}
+
+.budget-project-details strong {
+    color: var(--meridian-ink);
+}
+
+.scenario-label {
+    display: inline-flex;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.scenario-funded {
+    background: #dff2e9;
+    color: #176347;
+}
+
+.scenario-unfunded {
+    background: #f9e2de;
+    color: #8e3a30;
+}
+
+/* ---------------------------------------------------------
+   Responsive layout
+--------------------------------------------------------- */
+
+@media (max-width: 1120px) {
+    .review-metric-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .budget-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .review-hero,
+    .budget-hero,
+    .budget-control-panel,
+    .budget-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .review-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .intake-header,
+    .brief-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .review-header-actions,
+    .brief-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 620px) {
+    .review-page,
+    .budget-page,
+    .lifecycle-page,
+    .brief-page,
+    .intake-page,
+    .audit-page {
+        padding: 18px 14px 34px;
+    }
+
+    .review-hero,
+    .budget-hero,
+    .budget-control-panel,
+    .budget-panel {
+        padding: 22px;
+    }
+
+    .review-metric-grid,
+    .budget-metric-grid,
+    .review-details form {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .budget-project-details {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ---------------------------------------------------------
+   Lifecycle & Risk Register — Meridian presentation layer
+--------------------------------------------------------- */
+
+.lifecycle-page > section {
+    margin-bottom: 22px;
+}
+
+.lifecycle-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+    gap: 28px;
+    padding: 34px;
+    border-radius: var(--meridian-radius);
+    background: linear-gradient(
+        135deg,
+        rgba(181, 83, 69, 0.12),
+        rgba(255, 255, 255, 0.96) 48%
+    );
+    box-shadow: var(--meridian-shadow);
+}
+
+.lifecycle-hero h1 {
+    margin: 10px 0 12px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.15rem, 4vw, 3.45rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.03;
+}
+
+.lifecycle-hero > div > p:last-child {
+    max-width: 760px;
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+}
+
+.lifecycle-hero-note {
+    padding: 22px;
+    border-radius: 13px;
+    background: var(--meridian-navy);
+    color: #ffffff;
+}
+
+.lifecycle-hero-note-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--meridian-gold);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.lifecycle-hero-note strong {
+    display: block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.14rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.lifecycle-hero-note p {
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.lifecycle-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.lifecycle-metric-card {
+    min-height: 145px;
+    padding: 18px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 13px;
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.lifecycle-metric-card p,
+.lifecycle-metric-card span {
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.71rem;
+    line-height: 1.45;
+}
+
+.lifecycle-metric-card p {
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.lifecycle-metric-card strong {
+    display: block;
+    margin: 18px 0 8px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.9rem;
+    font-weight: 500;
+}
+
+.exposure-section {
+    padding: 26px;
+    border-radius: var(--meridian-radius);
+    background: var(--meridian-navy);
+    color: #ffffff;
+    box-shadow: var(--meridian-shadow);
+}
+
+.lifecycle-section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.exposure-section .eyebrow {
+    color: var(--meridian-gold);
+}
+
+.exposure-section h2 {
+    margin: 8px 0 0;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.lifecycle-section-description {
+    max-width: 390px;
+    margin: 3px 0 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    text-align: right;
+}
+
+.exposure-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.exposure-card {
+    display: flex;
+    min-height: 242px;
+    flex-direction: column;
+    padding: 17px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.exposure-card-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.exposure-label,
+.lifecycle-status,
+.risk-severity,
+.mitigation-status {
+    display: inline-flex;
+    width: fit-content;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.exposure-score {
+    color: rgba(255, 255, 255, 0.68);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+}
+
+.site-exposure-critical {
+    background: rgba(181, 83, 69, 0.24);
+    color: #ffd0c7;
+}
+
+.site-exposure-priority {
+    background: rgba(201, 148, 45, 0.24);
+    color: #f3d68e;
+}
+
+.site-exposure-monitor {
+    background: rgba(47, 111, 159, 0.24);
+    color: #bfdcf2;
+}
+
+.site-exposure-stable {
+    background: rgba(40, 117, 95, 0.24);
+    color: #b6ead8;
+}
+
+.exposure-card h3 {
+    margin: 24px 0 6px;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.18;
+}
+
+.exposure-region {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.54);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.exposure-track {
+    height: 6px;
+    margin: 20px 0 14px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.exposure-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.exposure-fill.site-exposure-critical {
+    background: var(--meridian-coral);
+}
+
+.exposure-fill.site-exposure-priority {
+    background: var(--meridian-gold);
+}
+
+.exposure-fill.site-exposure-monitor {
+    background: var(--meridian-blue);
+}
+
+.exposure-fill.site-exposure-stable {
+    background: var(--meridian-green);
+}
+
+.exposure-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    color: rgba(255, 255, 255, 0.69);
+    font-size: 0.69rem;
+}
+
+.exposure-details strong {
+    color: #ffffff;
+}
+
+.exposure-note {
+    margin: auto 0 0;
+    padding-top: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.74rem;
+    line-height: 1.5;
+}
+
+.lifecycle-content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.lifecycle-panel {
+    padding: 24px;
+    border-radius: var(--meridian-radius);
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.lifecycle-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.lifecycle-panel-heading h2 {
+    margin: 7px 0 0;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    font-weight: 500;
+}
+
+.lifecycle-panel-label {
+    color: var(--meridian-muted);
+    font-size: 0.69rem;
+    text-align: right;
+}
+
+.lifecycle-asset-list,
+.risk-list {
+    display: grid;
+    gap: 12px;
+}
+
+.lifecycle-asset-card,
+.risk-card {
+    padding: 17px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 12px;
+    background: var(--meridian-surface-soft);
+}
+
+.lifecycle-asset-topline,
+.risk-card-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.lifecycle-support-timing {
+    color: var(--meridian-muted);
+    font-size: 0.69rem;
+    text-align: right;
+}
+
+.lifecycle-critical,
+.risk-severity.risk-high,
+.mitigation-open {
+    background: #f9e2de;
+    color: #8e3a30;
+}
+
+.lifecycle-support-ending,
+.risk-severity.risk-medium {
+    background: #f7ebcc;
+    color: #805a11;
+}
+
+.lifecycle-replacement-window,
+.mitigation-planned {
+    background: #deebf5;
+    color: #285e8a;
+}
+
+.lifecycle-monitor,
+.mitigation-review {
+    background: #e8e3f5;
+    color: #5a4594;
+}
+
+.lifecycle-stable,
+.risk-severity.risk-low,
+.mitigation-monitoring {
+    background: #dff2e9;
+    color: #176347;
+}
+
+.lifecycle-neutral,
+.risk-severity.risk-neutral,
+.mitigation-neutral {
+    background: var(--meridian-surface);
+    color: var(--meridian-muted);
+}
+
+.lifecycle-asset-card h3,
+.risk-card h3 {
+    margin: 14px 0 5px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.12rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.lifecycle-asset-meta,
+.risk-meta,
+.risk-description,
+.lifecycle-asset-note {
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.76rem;
+    line-height: 1.55;
+}
+
+.lifecycle-asset-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 14px 0;
+    padding: 10px;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.lifecycle-asset-details span {
+    color: var(--meridian-muted);
+    font-size: 0.67rem;
+    line-height: 1.4;
+}
+
+.lifecycle-asset-details strong {
+    display: block;
+    margin-top: 3px;
+    color: var(--meridian-ink);
+    font-size: 0.78rem;
+}
+
+.lifecycle-support-date {
+    margin: 13px 0 0;
+    padding-top: 11px;
+    border-top: 1px solid var(--meridian-line);
+    color: var(--meridian-muted);
+    font-size: 0.73rem;
+}
+
+.risk-category {
+    margin: 13px 0 0;
+    color: var(--meridian-green);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.risk-description {
+    margin-top: 13px;
+}
+
+.risk-footer {
+    display: grid;
+    gap: 5px;
+    margin-top: 14px;
+    padding-top: 11px;
+    border-top: 1px solid var(--meridian-line);
+    color: var(--meridian-muted);
+    font-size: 0.72rem;
+    line-height: 1.48;
+}
+
+.lifecycle-method-panel {
+    padding: 26px;
+    border-radius: var(--meridian-radius);
+    background: var(--meridian-navy);
+    color: #ffffff;
+    box-shadow: var(--meridian-shadow);
+}
+
+.lifecycle-method-panel .eyebrow {
+    color: var(--meridian-gold);
+}
+
+.lifecycle-method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.lifecycle-method-grid > div {
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.lifecycle-method-grid span {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(201, 148, 45, 0.2);
+    color: var(--meridian-gold);
+    font-size: 0.66rem;
+    font-weight: 800;
+}
+
+.lifecycle-method-grid h3 {
+    margin: 16px 0 7px;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.lifecycle-method-grid p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.79rem;
+    line-height: 1.58;
+}
+
+@media (max-width: 1180px) {
+    .exposure-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .lifecycle-hero,
+    .lifecycle-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lifecycle-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .exposure-grid,
+    .lifecycle-metric-grid,
+    .lifecycle-asset-details,
+    .lifecycle-method-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lifecycle-section-heading,
+    .lifecycle-panel-heading,
+    .lifecycle-asset-topline,
+    .risk-card-topline {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .lifecycle-section-description,
+    .lifecycle-panel-label,
+    .lifecycle-support-timing {
+        text-align: left;
+    }
+}
+
+/* ---------------------------------------------------------
+   Leadership Decision Brief — Meridian presentation layer
+--------------------------------------------------------- */
+
+.brief-page > section {
+    margin-bottom: 22px;
+}
+
+.brief-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.brief-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.brief-brand h1 {
+    margin: 5px 0 0;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+
+.brief-title-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+    gap: 26px;
+    padding: 34px;
+    border-radius: var(--meridian-radius);
+    background: linear-gradient(
+        135deg,
+        rgba(201, 148, 45, 0.15),
+        rgba(255, 255, 255, 0.96) 50%
+    );
+    box-shadow: var(--meridian-shadow);
+}
+
+.brief-title-section h2 {
+    margin: 10px 0 6px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.65rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+}
+
+.brief-cycle {
+    margin: 0 0 16px;
+    color: var(--meridian-green);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.brief-description {
+    max-width: 730px;
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+
+.brief-generated {
+    display: grid;
+    align-content: center;
+    min-height: 150px;
+    padding: 22px;
+    border-radius: 13px;
+    background: var(--meridian-navy);
+    color: #ffffff;
+}
+
+.brief-generated span,
+.brief-generated small {
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 0.68rem;
+}
+
+.brief-generated span {
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.brief-generated strong {
+    margin: 9px 0 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.brief-budget-grid,
+.brief-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.brief-budget-card,
+.brief-insight-card {
+    min-height: 145px;
+    padding: 18px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 13px;
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.brief-budget-card p,
+.brief-budget-card span {
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.7rem;
+    line-height: 1.45;
+}
+
+.brief-budget-card p {
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.brief-budget-card strong {
+    display: block;
+    margin: 18px 0 8px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.85rem;
+    font-weight: 500;
+}
+
+.brief-insight-card {
+    min-height: 160px;
+}
+
+.brief-insight-card h3 {
+    margin: 0 0 13px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.brief-insight-card p {
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+.brief-insight-gold {
+    border-top: 4px solid var(--meridian-gold);
+}
+
+.brief-insight-coral {
+    border-top: 4px solid var(--meridian-coral);
+}
+
+.brief-insight-blue {
+    border-top: 4px solid var(--meridian-blue);
+}
+
+.brief-insight-mint {
+    border-top: 4px solid var(--meridian-green);
+}
+
+.brief-content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.brief-panel {
+    padding: 24px;
+    border-radius: var(--meridian-radius);
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.brief-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.brief-panel-heading h2 {
+    margin: 7px 0 0;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.42rem;
+    font-weight: 500;
+}
+
+.brief-panel-label {
+    color: var(--meridian-muted);
+    font-size: 0.68rem;
+    text-align: right;
+}
+
+.brief-project-list,
+.brief-asset-list,
+.brief-site-list,
+.brief-decision-list {
+    display: grid;
+    gap: 12px;
+}
+
+.brief-project-card,
+.brief-asset-card,
+.brief-site-card,
+.brief-decision-card {
+    padding: 17px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 12px;
+    background: var(--meridian-surface-soft);
+}
+
+.brief-project-topline,
+.brief-asset-topline,
+.brief-site-topline,
+.brief-decision-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brief-project-rank {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--meridian-muted);
+    font-size: 0.66rem;
+    font-weight: 800;
+}
+
+.brief-project-card h3,
+.brief-asset-card h3,
+.brief-site-card h3,
+.brief-decision-card h3 {
+    margin: 14px 0 5px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.brief-project-meta,
+.brief-asset-meta,
+.brief-site-card > p,
+.brief-decision-project,
+.brief-project-reason,
+.brief-asset-note,
+.brief-site-note,
+.brief-decision-note {
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.76rem;
+    line-height: 1.55;
+}
+
+.brief-project-scores,
+.brief-asset-details,
+.brief-site-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 14px 0;
+    padding: 10px;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.brief-project-scores span,
+.brief-asset-details span,
+.brief-site-details span {
+    color: var(--meridian-muted);
+    font-size: 0.66rem;
+    line-height: 1.4;
+}
+
+.brief-project-scores strong,
+.brief-asset-details strong,
+.brief-site-details strong {
+    display: block;
+    margin-top: 3px;
+    color: var(--meridian-ink);
+    font-size: 0.78rem;
+}
+
+.brief-support-timing {
+    color: var(--meridian-muted);
+    font-size: 0.69rem;
+    text-align: right;
+}
+
+.brief-site-topline > strong {
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.brief-exposure-track {
+    height: 6px;
+    margin: 16px 0 13px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #ffffff;
+}
+
+.brief-exposure-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.brief-exposure-fill.site-exposure-critical {
+    background: var(--meridian-coral);
+}
+
+.brief-exposure-fill.site-exposure-priority {
+    background: var(--meridian-gold);
+}
+
+.brief-exposure-fill.site-exposure-monitor {
+    background: var(--meridian-blue);
+}
+
+.brief-exposure-fill.site-exposure-stable {
+    background: var(--meridian-green);
+}
+
+.brief-decision-topline time {
+    color: var(--meridian-muted);
+    font-size: 0.68rem;
+    text-align: right;
+}
+
+.brief-decision-note {
+    margin-top: 12px;
+}
+
+.brief-decision-owner {
+    margin: 13px 0 0;
+    padding-top: 11px;
+    border-top: 1px solid var(--meridian-line);
+    color: var(--meridian-muted);
+    font-size: 0.72rem;
+}
+
+.brief-closing-note {
+    padding: 26px;
+    border-radius: var(--meridian-radius);
+    background: var(--meridian-navy);
+    color: #ffffff;
+    box-shadow: var(--meridian-shadow);
+}
+
+.brief-closing-note .eyebrow {
+    color: var(--meridian-gold);
+}
+
+.brief-closing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.brief-closing-grid > div {
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.brief-closing-grid span {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(201, 148, 45, 0.2);
+    color: var(--meridian-gold);
+    font-size: 0.66rem;
+    font-weight: 800;
+}
+
+.brief-closing-grid h3 {
+    margin: 16px 0 7px;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.08rem;
+    font-weight: 500;
+}
+
+.brief-closing-grid p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+@media (max-width: 1120px) {
+    .brief-budget-grid,
+    .brief-insight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .brief-title-section,
+    .brief-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brief-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .brief-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .brief-title-section,
+    .brief-panel,
+    .brief-closing-note {
+        padding: 22px;
+    }
+
+    .brief-budget-grid,
+    .brief-insight-grid,
+    .brief-project-scores,
+    .brief-asset-details,
+    .brief-site-details,
+    .brief-closing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brief-panel-heading,
+    .brief-project-topline,
+    .brief-asset-topline,
+    .brief-site-topline,
+    .brief-decision-topline {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .brief-panel-label,
+    .brief-support-timing,
+    .brief-decision-topline time {
+        text-align: left;
+    }
+}
+
+/* ---------------------------------------------------------
+   Decision Audit Trail — Meridian presentation layer
+--------------------------------------------------------- */
+
+.audit-page > section {
+    margin-bottom: 22px;
+}
+
+.audit-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+    gap: 28px;
+    padding: 34px;
+    border-radius: var(--meridian-radius);
+    background: linear-gradient(
+        135deg,
+        rgba(47, 111, 159, 0.12),
+        rgba(255, 255, 255, 0.96) 48%
+    );
+    box-shadow: var(--meridian-shadow);
+}
+
+.audit-hero h1 {
+    margin: 10px 0 12px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.15rem, 4vw, 3.45rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.03;
+}
+
+.audit-hero > div > p:last-child {
+    max-width: 760px;
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+}
+
+.audit-hero-note {
+    padding: 22px;
+    border-radius: 13px;
+    background: var(--meridian-navy);
+    color: #ffffff;
+}
+
+.audit-hero-note-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--meridian-gold);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.audit-hero-note strong {
+    display: block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.14rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.audit-hero-note p {
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.audit-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.audit-metric-card {
+    min-height: 145px;
+    padding: 18px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 13px;
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.audit-metric-card p,
+.audit-metric-card span {
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.71rem;
+    line-height: 1.45;
+}
+
+.audit-metric-card p {
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.audit-metric-card strong {
+    display: block;
+    margin: 18px 0 8px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.9rem;
+    font-weight: 500;
+}
+
+.audit-panel {
+    padding: 26px;
+    border-radius: var(--meridian-radius);
+    background: var(--meridian-surface);
+    box-shadow: var(--meridian-shadow);
+}
+
+.audit-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.audit-panel-heading h2 {
+    margin: 7px 0 0;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.48rem;
+    font-weight: 500;
+}
+
+.audit-panel-label {
+    color: var(--meridian-muted);
+    font-size: 0.69rem;
+    text-align: right;
+}
+
+.audit-record-list {
+    display: grid;
+    gap: 0;
+}
+
+.audit-record {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 14px;
+    min-width: 0;
+}
+
+.audit-record-rail {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.audit-record-dot {
+    display: block;
+    width: 13px;
+    height: 13px;
+    flex: 0 0 auto;
+    margin-top: 22px;
+    border: 3px solid var(--meridian-surface);
+    border-radius: 50%;
+    background: var(--meridian-gold);
+    box-shadow: 0 0 0 1px var(--meridian-line);
+}
+
+.audit-record-line {
+    width: 2px;
+    flex: 1;
+    min-height: 30px;
+    margin: 5px 0 -1px;
+    background: var(--meridian-line);
+}
+
+.audit-record:last-child .audit-record-line {
+    display: none;
+}
+
+.audit-record-content {
+    margin-bottom: 14px;
+    padding: 18px;
+    border: 1px solid var(--meridian-line);
+    border-radius: 12px;
+    background: var(--meridian-surface-soft);
+}
+
+.audit-record-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.audit-status {
+    display: inline-flex;
+    width: fit-content;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #e8e3f5;
+    color: #5a4594;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.audit-record-topline time {
+    color: var(--meridian-muted);
+    font-size: 0.69rem;
+    text-align: right;
+}
+
+.audit-record-content h3 {
+    margin: 14px 0 5px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.12rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.audit-project-title {
+    margin: 0;
+    color: var(--meridian-green);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.audit-project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 12px 0;
+    color: var(--meridian-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.audit-notes {
+    margin: 0;
+    color: var(--meridian-muted);
+    font-size: 0.8rem;
+    line-height: 1.58;
+}
+
+.audit-decision-maker {
+    margin: 14px 0 0;
+    padding-top: 11px;
+    border-top: 1px solid var(--meridian-line);
+    color: var(--meridian-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.empty-audit-state {
+    padding: 42px 22px;
+    border: 1px dashed var(--meridian-line);
+    border-radius: 12px;
+    color: var(--meridian-muted);
+    text-align: center;
+}
+
+.empty-audit-state h3 {
+    margin: 0 0 8px;
+    color: var(--meridian-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.empty-audit-state p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+    .audit-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .audit-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .audit-hero,
+    .audit-panel {
+        padding: 22px;
+    }
+
+    .audit-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .audit-panel-heading,
+    .audit-record-topline {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .audit-panel-label,
+    .audit-record-topline time {
+        text-align: left;
+    }
+}
+
+/* Add breathing room before the active planning scenario on Review Board */
+.review-metric-grid {
+    margin-bottom: 50px;
+}
+
+.review-metric-grid + * {
+    margin-top: 0;
+}
+
+/* Match the visible hero-to-content gap used on the Budget Planner */
+main.review-page > .review-metric-grid {
+    display: grid !important;
+    margin-top: 0 !important;
+    padding-top: 44px !important;
+    position: relative !important;
+    top: 0 !important;
+    transform: none !important;
+}

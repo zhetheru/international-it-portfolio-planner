@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="lifecycle-page">
+    <header class="intake-header">
+        <a class="back-link" href="/">← Return to portfolio workspace</a>
+
+        <div class="review-header-actions">
+            <a class="button button-secondary" href="/review">
+                Open review board
+            </a>
+
+            <a class="button button-secondary" href="/budget">
+                Plan budget scenario
+            </a>
+
+            <a class="button button-secondary" href="/audit">
+                View audit trail
+            </a>
+
+            <div class="intake-brand">
+                <span class="intake-brand-mark">M</span>
+                <span>Meridian Portfolio Studio</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="lifecycle-hero">
+        <div>
+            <p class="eyebrow">Lifecycle intelligence and risk oversight</p>
+
+            <h1>Lifecycle &amp; Risk Register</h1>
+
+            <p>
+                Review fictional technology assets approaching support
+                deadlines, connected operational risks, mitigation activity,
+                and site-level exposure signals across the Meridian portfolio.
+            </p>
+        </div>
+
+        <div class="lifecycle-hero-note">
+            <span class="lifecycle-hero-note-label">
+                Planning principle
+            </span>
+
+            <strong>
+                Technology lifecycle risk should inform investment timing.
+            </strong>
+
+            <p>
+                Meridian combines fictional support status and risk severity
+                into an explainable site-exposure view for leadership review.
+            </p>
+        </div>
+    </section>
+
+    <section
+        class="lifecycle-metric-grid"
+        aria-label="Lifecycle and risk summary metrics"
+    >
+        <article class="lifecycle-metric-card">
+            <p>Tracked assets</p>
+            <strong>{{ register["metrics"]["tracked_assets"] }}</strong>
+            <span>Fictional technology assets in the lifecycle register</span>
+        </article>
+
+        <article class="lifecycle-metric-card">
+            <p>Urgent lifecycle signals</p>
+            <strong>
+                {{ register["metrics"]["urgent_lifecycle_assets"] }}
+            </strong>
+            <span>Assets in Critical Review or Support Ending status</span>
+        </article>
+
+        <article class="lifecycle-metric-card">
+            <p>High-risk entries</p>
+            <strong>{{ register["metrics"]["high_risk_entries"] }}</strong>
+            <span>Risk-register items requiring leadership attention</span>
+        </article>
+
+        <article class="lifecycle-metric-card">
+            <p>Open or under review</p>
+            <strong>
+                {{ register["metrics"]["open_or_review_risks"] }}
+            </strong>
+            <span>Risks without a completed mitigation posture</span>
+        </article>
+    </section>
+
+    <section class="exposure-section">
+        <div class="section-heading lifecycle-section-heading">
+            <div>
+                <p class="eyebrow">Distributed operating view</p>
+                <h2>Site exposure signals</h2>
+            </div>
+
+            <p class="lifecycle-section-description">
+                Scores combine fictional lifecycle-status points and
+                risk-severity points. They are not security ratings.
+            </p>
+        </div>
+
+        <div class="exposure-grid">
+            {% for site in register["site_exposure"] %}
+            <article class="exposure-card">
+                <div class="exposure-card-topline">
+                    <span class="exposure-label {{ site['exposure_class'] }}">
+                        {{ site["exposure_label"] }}
+                    </span>
+
+                    <span class="exposure-score">
+                        {{ site["exposure_score"] }}
+                    </span>
+                </div>
+
+                <h3>{{ site["site_name"] }}</h3>
+                <p class="exposure-region">{{ site["region"] }}</p>
+
+                <div class="exposure-track">
+                    <span
+                        class="exposure-fill {{ site['exposure_class'] }}"
+                        style="width: {{ site['exposure_score'] }}%;"
+                    ></span>
+                </div>
+
+                <div class="exposure-details">
+                    <span>
+                        <strong>{{ site["asset_count"] }}</strong>
+                        lifecycle assets
+                    </span>
+
+                    <span>
+                        <strong>{{ site["risk_count"] }}</strong>
+                        linked risks
+                    </span>
+                </div>
+
+                <p class="exposure-note">
+                    {{ site["operational_note"] }}
+                </p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="lifecycle-content-grid">
+        <article class="lifecycle-panel">
+            <div class="lifecycle-panel-heading">
+                <div>
+                    <p class="eyebrow">Technology lifecycle register</p>
+                    <h2>Assets and support timing</h2>
+                </div>
+
+                <span class="lifecycle-panel-label">
+                    Sorted by lifecycle urgency
+                </span>
+            </div>
+
+            <div class="lifecycle-asset-list">
+                {% for asset in register["lifecycle_assets"] %}
+                <article class="lifecycle-asset-card">
+                    <div class="lifecycle-asset-topline">
+                        <span
+                            class="lifecycle-status {{ asset['status_class'] }}"
+                        >
+                            {{ asset["lifecycle_status"] }}
+                        </span>
+
+                        <span class="lifecycle-support-timing">
+                            {{ asset["support_timing"] }}
+                        </span>
+                    </div>
+
+                    <h3>{{ asset["asset_name"] }}</h3>
+
+                    <p class="lifecycle-asset-meta">
+                        {{ asset["site_name"] }}
+                        <span aria-hidden="true">•</span>
+                        {{ asset["asset_type"] }}
+                    </p>
+
+                    <div class="lifecycle-asset-details">
+                        <span>
+                            Quantity
+                            <strong>{{ asset["quantity"] }}</strong>
+                        </span>
+
+                        <span>
+                            Purchased
+                            <strong>{{ asset["purchase_year"] }}</strong>
+                        </span>
+
+                        <span>
+                            Replacement cost
+                            <strong>{{ asset["replacement_cost"] }}</strong>
+                        </span>
+
+                        <span>
+                            Criticality
+                            <strong>{{ asset["criticality"] }} / 5</strong>
+                        </span>
+                    </div>
+
+                    <p class="lifecycle-asset-note">
+                        {{ asset["notes"] }}
+                    </p>
+
+                    <p class="lifecycle-support-date">
+                        Support deadline:
+                        <strong>{{ asset["support_end_date"] }}</strong>
+                    </p>
+                </article>
+                {% endfor %}
+            </div>
+        </article>
+
+        <article class="lifecycle-panel">
+            <div class="lifecycle-panel-heading">
+                <div>
+                    <p class="eyebrow">Operational risk register</p>
+                    <h2>Risks and mitigations</h2>
+                </div>
+
+                <span class="lifecycle-panel-label">
+                    Sorted by severity
+                </span>
+            </div>
+
+            <div class="risk-list">
+                {% for risk in register["risks"] %}
+                <article class="risk-card">
+                    <div class="risk-card-topline">
+                        <span class="risk-severity {{ risk['severity_class'] }}">
+                            {{ risk["severity"] }} severity
+                        </span>
+
+                        <span
+                            class="mitigation-status {{ risk['mitigation_class'] }}"
+                        >
+                            {{ risk["mitigation_status"] }}
+                        </span>
+                    </div>
+
+                    <p class="risk-category">
+                        {{ risk["risk_category"] }}
+                    </p>
+
+                    <h3>{{ risk["title"] }}</h3>
+
+                    <p class="risk-meta">
+                        {{ risk["site_name"] }}
+                        <span aria-hidden="true">•</span>
+                        Likelihood: {{ risk["likelihood"] }}
+                    </p>
+
+                    <p class="risk-description">
+                        {{ risk["description"] }}
+                    </p>
+
+                    <div class="risk-footer">
+                        <span>
+                            Related initiative:
+                            <strong>{{ risk["related_project"] }}</strong>
+                        </span>
+
+                        <span>
+                            Owner:
+                            <strong>{{ risk["owner_name"] }}</strong>
+                        </span>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </article>
+    </section>
+
+    <section class="lifecycle-method-panel">
+        <p class="eyebrow">How site exposure is calculated</p>
+
+        <div class="lifecycle-method-grid">
+            <div>
+                <span>01</span>
+                <h3>Assess lifecycle status</h3>
+                <p>
+                    Assets in Critical Review and Support Ending status add
+                    more exposure points than Stable assets.
+                </p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>Assess risk severity</h3>
+                <p>
+                    High-severity risks contribute more exposure points than
+                    Medium or Low risks.
+                </p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>Prioritize leadership discussion</h3>
+                <p>
+                    Meridian caps the combined score at 100 and presents it
+                    as an illustrative planning signal.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <p>
+            Meridian Portfolio Studio is a fictional portfolio project.
+            All lifecycle assets, support deadlines, risk records, sites,
+            investment projects, and planning signals are illustrative.
+        </p>
+    </footer>
+</main>
+{% endblock %}

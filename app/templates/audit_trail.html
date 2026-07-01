@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="audit-page">
+    <header class="intake-header">
+        <a class="back-link" href="/">← Return to portfolio workspace</a>
+
+        <div class="intake-brand">
+            <span class="intake-brand-mark">M</span>
+            <span>Meridian Portfolio Studio</span>
+        </div>
+    </header>
+
+    <section class="audit-hero">
+        <div>
+            <p class="eyebrow">Governance and traceability</p>
+
+            <h1>Decision Audit Trail</h1>
+
+            <p>
+                Review the fictional portfolio decisions, recommendations,
+                proposals, and deferrals recorded for the active Meridian
+                planning scenario.
+            </p>
+        </div>
+
+        <div class="audit-hero-note">
+            <span class="audit-hero-note-label">Audit principle</span>
+            <strong>Important portfolio decisions should be explainable.</strong>
+            <p>
+                Each record links a decision to a project, operating site,
+                decision status, responsible role, and supporting note.
+            </p>
+        </div>
+    </section>
+
+    <section class="audit-metric-grid" aria-label="Audit summary metrics">
+        <article class="audit-metric-card">
+            <p>Total decisions</p>
+            <strong>{{ audit_trail["metrics"]["total_records"] }}</strong>
+            <span>Recorded fictional decision events</span>
+        </article>
+
+        <article class="audit-metric-card">
+            <p>Recommended or fund next</p>
+            <strong>{{ audit_trail["metrics"]["recommended_records"] }}</strong>
+            <span>Initiatives elevated for leadership attention</span>
+        </article>
+
+        <article class="audit-metric-card">
+            <p>Proposed initiatives</p>
+            <strong>{{ audit_trail["metrics"]["proposed_records"] }}</strong>
+            <span>New initiatives awaiting portfolio review</span>
+        </article>
+
+        <article class="audit-metric-card">
+            <p>Deferred initiatives</p>
+            <strong>{{ audit_trail["metrics"]["deferred_records"] }}</strong>
+            <span>Work sequenced behind higher priorities</span>
+        </article>
+    </section>
+
+    <section class="audit-panel">
+        <div class="audit-panel-heading">
+            <div>
+                <p class="eyebrow">Decision history</p>
+                <h2>Portfolio decision records</h2>
+            </div>
+
+            <span class="audit-panel-label">
+                Newest records first
+            </span>
+        </div>
+
+        {% if audit_trail["records"] %}
+        <div class="audit-record-list">
+            {% for record in audit_trail["records"] %}
+            <article class="audit-record">
+                <div class="audit-record-rail">
+                    <span class="audit-record-dot"></span>
+                    {% if not loop.last %}
+                    <span class="audit-record-line"></span>
+                    {% endif %}
+                </div>
+
+                <div class="audit-record-content">
+                    <div class="audit-record-topline">
+                        <span
+                            class="audit-status {{ record['status_class'] }}"
+                        >
+                            {{ record["decision_status"] }}
+                        </span>
+
+                        <time>{{ record["created_at"] }}</time>
+                    </div>
+
+                    <h3>{{ record["action"] }}</h3>
+
+                    <p class="audit-project-title">
+                        {{ record["project_title"] }}
+                    </p>
+
+                    <div class="audit-project-meta">
+                        <span>{{ record["site_name"] }}</span>
+                        <span aria-hidden="true">•</span>
+                        <span>{{ record["category"] }}</span>
+                    </div>
+
+                    <p class="audit-notes">{{ record["notes"] }}</p>
+
+                    <p class="audit-decision-maker">
+                        Recorded by <strong>{{ record["decided_by"] }}</strong>
+                    </p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-audit-state">
+            <h3>No audit records are available yet.</h3>
+            <p>
+                Add a fictional initiative or create a funding decision to
+                begin building the decision trail.
+            </p>
+        </div>
+        {% endif %}
+    </section>
+
+    <footer class="page-footer">
+        <p>
+            Meridian Portfolio Studio is a fictional portfolio project.
+            All projects, sites, budgets, decision records, and planning
+            scenarios are illustrative.
+        </p>
+    </footer>
+</main>
+{% endblock %}

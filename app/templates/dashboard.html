@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-shell">
+    <header class="topbar">
+        <div class="brand-area">
+            <div class="brand-mark" aria-hidden="true">M</div>
+
+            <div>
+                <p class="eyebrow">International technology planning</p>
+                <h1>Meridian Portfolio Studio</h1>
+            </div>
+        </div>
+
+        <div class="scenario-status">
+            <span class="status-dot"></span>
+            <div>
+                <p class="status-label">Active planning workspace</p>
+                <p class="status-value">{{ portfolio["planning_cycle"] }}</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-grid">
+            <article class="hero-copy">
+                <p class="eyebrow">Executive decision workspace</p>
+
+                <h2>
+                    Plan technology investments with clarity,
+                    confidence, and operational context.
+                </h2>
+
+                <p class="hero-description">
+                    This fictional portfolio workspace combines site
+                    criticality, lifecycle timing, implementation risk,
+                    cost efficiency, and mission impact into transparent
+                    technology-planning recommendations.
+                </p>
+
+                <div class="hero-note">
+                    <span class="hero-note-label">Scenario organization</span>
+                    <strong>{{ portfolio["organization_name"] }}</strong>
+                </div>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="/projects/new">
+                        Propose initiative
+                    </a>
+
+                    <a class="button button-secondary" href="/review">
+                        Open review board
+                    </a>
+
+                    <a class="button button-secondary" href="/budget">
+                        Plan budget scenario
+                    </a>
+
+                    <a class="button button-secondary" href="/lifecycle-risk">
+                        Lifecycle &amp; risk register
+                    </a>
+
+                    <a class="button button-secondary" href="/brief">
+                        Leadership decision brief
+                    </a>
+
+                    <a class="button button-secondary" href="/audit">
+                        View decision audit trail
+                    </a>
+                </div>
+            </article>
+
+            <article class="funding-summary-card">
+                <p class="eyebrow">Budget position</p>
+                <h2>Funding lens</h2>
+
+                <div class="funding-stat">
+                    <span>Recommended allocation</span>
+                    <strong>
+                        {{ portfolio["funding_summary"]["recommended_allocation"] }}
+                    </strong>
+                </div>
+
+                <div class="funding-stat">
+                    <span>Remaining planning capacity</span>
+                    <strong>
+                        {{ portfolio["funding_summary"]["remaining_budget"] }}
+                    </strong>
+                </div>
+
+                <div class="allocation-meter">
+                    <div class="allocation-meter-label">
+                        <span>Recommended portfolio share</span>
+                        <strong>
+                            {{ portfolio["funding_summary"]["allocation_percentage"] }}%
+                        </strong>
+                    </div>
+
+                    <div class="allocation-track">
+                        <span
+                            class="allocation-fill"
+                            style="width: {{ portfolio['funding_summary']['allocation_percentage'] }}%;"
+                        ></span>
+                    </div>
+                </div>
+
+                <p class="funding-footnote">
+                    Based on {{ portfolio["funding_summary"]["total_projects"] }}
+                    fictional technology initiatives in the current scenario.
+                </p>
+            </article>
+        </section>
+
+        <section class="metric-grid" aria-label="Portfolio metrics">
+            {% for metric in portfolio["metrics"] %}
+            <article class="metric-card {{ metric["accent"] }}">
+                <p class="metric-label">{{ metric["label"] }}</p>
+                <p class="metric-value">{{ metric["value"] }}</p>
+                <p class="metric-detail">{{ metric["detail"] }}</p>
+            </article>
+            {% endfor %}
+        </section>
+
+        <section class="content-grid">
+            <article class="panel recommendation-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Decision spotlight</p>
+                        <h2>What should leadership fund next?</h2>
+                    </div>
+
+                    <span class="section-badge">Explainable ranking</span>
+                </div>
+
+                {% set top_project = portfolio["priority_projects"][0] %}
+
+                <div class="recommendation-content">
+                    <div class="priority-index">
+                        <span>Priority index</span>
+                        <strong>{{ top_project["score"] }}</strong>
+                        <small>out of 100</small>
+                    </div>
+
+                    <div class="recommendation-details">
+                        <p class="project-category">
+                            {{ top_project["category"] }}
+                        </p>
+
+                        <h3>{{ top_project["name"] }}</h3>
+
+                        <p class="project-meta">
+                            {{ top_project["site"] }}
+                            <span aria-hidden="true">•</span>
+                            {{ top_project["cost"] }}
+                        </p>
+
+                        <p class="recommendation-reason">
+                            {{ top_project["reason"] }}
+                        </p>
+
+                        <span class="recommendation-badge">
+                            {{ top_project["recommendation"] }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="decision-logic">
+                    <strong>How the score works</strong>
+                    <p>
+                        Meridian ranks projects using mission impact,
+                        lifecycle urgency, site criticality, cost efficiency,
+                        and implementation feasibility. Lower implementation
+                        risk contributes to a stronger feasibility score.
+                    </p>
+                </div>
+            </article>
+
+            <article class="panel priority-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Funding queue</p>
+                        <h2>Priority initiatives</h2>
+                    </div>
+
+                    <span class="muted-label">
+                        {{ portfolio["priority_projects"] | length }} reviewed
+                    </span>
+                </div>
+
+                <div class="priority-list">
+                    {% for project in portfolio["priority_projects"][:5] %}
+                    <div class="priority-row">
+                        <span class="priority-rank">
+                            {{ "%02d" | format(loop.index) }}
+                        </span>
+
+                        <div class="priority-project">
+                            <p class="priority-project-name">
+                                {{ project["name"] }}
+                            </p>
+
+                            <p class="priority-project-meta">
+                                {{ project["site"] }} · {{ project["cost"] }}
+                            </p>
+
+                            <div class="score-track">
+                                <span
+                                    class="score-fill"
+                                    style="width: {{ project['score'] }}%;"
+                                ></span>
+                            </div>
+                        </div>
+
+                        <div class="priority-score">
+                            <strong>{{ project["score"] }}</strong>
+                            <span>{{ project["recommendation"] }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
+        </section>
+
+        <section class="content-grid lower-grid">
+            <article class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Portfolio composition</p>
+                        <h2>Investment mix</h2>
+                    </div>
+
+                    <span class="section-badge">Current scenario</span>
+                </div>
+
+                <div class="mix-list">
+                    {% for item in portfolio["portfolio_mix"] %}
+                    <div class="mix-row">
+                        <div class="mix-row-topline">
+                            <span>{{ item["label"] }}</span>
+                            <span>{{ item["count"] }} initiatives</span>
+                        </div>
+
+                        <div class="mix-track">
+                            <span
+                                class="mix-fill"
+                                style="width: {{ item['percentage'] }}%;"
+                            ></span>
+                        </div>
+
+                        <span class="mix-percentage">
+                            {{ item["percentage"] }}%
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Operational decisions supported</p>
+                        <h2>Leadership lens</h2>
+                    </div>
+                </div>
+
+                <ol class="decision-list">
+                    <li>
+                        <span>01</span>
+                        <div>
+                            <strong>Fund critical lifecycle upgrades first</strong>
+                            <p>
+                                Identify high-impact technology dependencies
+                                approaching end of support.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span>02</span>
+                        <div>
+                            <strong>Balance resilience and modernization</strong>
+                            <p>
+                                Compare continuity needs with long-range
+                                infrastructure improvements.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span>03</span>
+                        <div>
+                            <strong>Document deferral decisions clearly</strong>
+                            <p>
+                                Show why lower-priority work is sequenced
+                                behind urgent portfolio investments.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </article>
+        </section>
+
+        <section class="site-section">
+            <div class="section-heading site-heading">
+                <div>
+                    <p class="eyebrow">Distributed operating view</p>
+                    <h2>Site readiness signals</h2>
+                </div>
+
+                <p class="site-heading-description">
+                    Fictional operating-site signals used to guide
+                    technology sequencing and budget conversations.
+                </p>
+            </div>
+
+            <div class="site-grid">
+                {% for site in portfolio["sites"] %}
+                <article class="site-card">
+                    <div class="site-card-topline">
+                        <span class="site-status {{ site["status_class"] }}">
+                            {{ site["status"] }}
+                        </span>
+
+                        <span class="site-utilization">
+                            {{ site["utilization"] }}% utilization
+                        </span>
+                    </div>
+
+                    <h3>{{ site["name"] }}</h3>
+                    <p class="site-region">{{ site["region"] }}</p>
+
+                    <div class="site-track">
+                        <span
+                            class="site-fill"
+                            style="width: {{ site['utilization'] }}%;"
+                        ></span>
+                    </div>
+
+                    <p class="site-note">{{ site["note"] }}</p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>
+            Meridian Portfolio Studio is a fictional portfolio project.
+            All organizations, sites, budgets, technology assets, projects,
+            and planning scenarios are illustrative.
+        </p>
+    </footer>
+</div>
+{% endblock %}

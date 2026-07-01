@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="brief-page">
+    <header class="brief-header">
+        <div>
+            <a class="back-link brief-back-link" href="/">
+                ← Return to portfolio workspace
+            </a>
+
+            <div class="brief-brand">
+                <span class="intake-brand-mark">M</span>
+
+                <div>
+                    <p class="eyebrow">Executive technology planning</p>
+                    <h1>Leadership Decision Brief</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="brief-actions">
+            <a class="button button-secondary" href="/review">
+                Open review board
+            </a>
+
+            <a class="button button-secondary" href="/budget">
+                Plan budget scenario
+            </a>
+
+            <button
+                class="button button-primary"
+                type="button"
+                onclick="window.print()"
+            >
+                Print brief
+            </button>
+        </div>
+    </header>
+
+    <section class="brief-title-section">
+        <div>
+            <p class="eyebrow">Leadership summary</p>
+
+            <h2>{{ brief["organization_name"] }}</h2>
+
+            <p class="brief-cycle">
+                {{ brief["planning_cycle"] }}
+            </p>
+
+            <p class="brief-description">
+                A fictional executive summary of technology investment
+                priorities, funding capacity, lifecycle exposure, risk
+                signals, and portfolio governance activity.
+            </p>
+        </div>
+
+        <div class="brief-generated">
+            <span>Brief generated</span>
+            <strong>{{ brief["generated_at"] }}</strong>
+            <small>Illustrative portfolio data only</small>
+        </div>
+    </section>
+
+    <section class="brief-budget-grid" aria-label="Budget position">
+        <article class="brief-budget-card">
+            <p>Planning envelope</p>
+            <strong>{{ brief["budget"]["planning_budget"] }}</strong>
+            <span>Current fictional annual planning budget</span>
+        </article>
+
+        <article class="brief-budget-card">
+            <p>Funded in scenario</p>
+            <strong>{{ brief["budget"]["total_funded"] }}</strong>
+            <span>
+                {{ brief["budget"]["funded_count"] }}
+                initiatives fit within the current scenario
+            </span>
+        </article>
+
+        <article class="brief-budget-card">
+            <p>Remaining capacity</p>
+            <strong>{{ brief["budget"]["remaining_budget"] }}</strong>
+            <span>Budget capacity not yet allocated</span>
+        </article>
+
+        <article class="brief-budget-card">
+            <p>Not funded</p>
+            <strong>{{ brief["budget"]["unfunded_count"] }}</strong>
+            <span>Initiatives deferred or outside the current scenario</span>
+        </article>
+    </section>
+
+    <section class="brief-insight-grid">
+        {% for insight in brief["executive_insights"] %}
+        <article class="brief-insight-card {{ insight['accent'] }}">
+            <h3>{{ insight["title"] }}</h3>
+            <p>{{ insight["detail"] }}</p>
+        </article>
+        {% endfor %}
+    </section>
+
+    <section class="brief-content-grid">
+        <article class="brief-panel">
+            <div class="brief-panel-heading">
+                <div>
+                    <p class="eyebrow">Investment priorities</p>
+                    <h2>Top initiatives for leadership attention</h2>
+                </div>
+
+                <span class="brief-panel-label">
+                    Explainable priority ranking
+                </span>
+            </div>
+
+            <div class="brief-project-list">
+                {% for project in brief["top_projects"] %}
+                <article class="brief-project-card">
+                    <div class="brief-project-topline">
+                        <span class="brief-project-rank">
+                            {{ "%02d" | format(loop.index) }}
+                        </span>
+
+                        <span
+                            class="review-status {{ project['status_class'] }}"
+                        >
+                            {{ project["current_status"] }}
+                        </span>
+                    </div>
+
+                    <h3>{{ project["title"] }}</h3>
+
+                    <p class="brief-project-meta">
+                        {{ project["site_name"] }}
+                        <span aria-hidden="true">•</span>
+                        {{ project["category"] }}
+                        <span aria-hidden="true">•</span>
+                        {{ project["estimated_cost"] }}
+                    </p>
+
+                    <div class="brief-project-scores">
+                        <span>
+                            Priority score
+                            <strong>{{ project["priority_score"] }}</strong>
+                        </span>
+
+                        <span>
+                            Engine signal
+                            <strong>{{ project["engine_recommendation"] }}</strong>
+                        </span>
+                    </div>
+
+                    <p class="brief-project-reason">
+                        {{ project["engine_reason"] }}
+                    </p>
+                </article>
+                {% endfor %}
+            </div>
+        </article>
+
+        <article class="brief-panel">
+            <div class="brief-panel-heading">
+                <div>
+                    <p class="eyebrow">Lifecycle urgency</p>
+                    <h2>Assets requiring planning attention</h2>
+                </div>
+
+                <span class="brief-panel-label">
+                    Critical Review and Support Ending
+                </span>
+            </div>
+
+            <div class="brief-asset-list">
+                {% for asset in brief["urgent_assets"] %}
+                <article class="brief-asset-card">
+                    <div class="brief-asset-topline">
+                        <span
+                            class="lifecycle-status {{ asset['status_class'] }}"
+                        >
+                            {{ asset["lifecycle_status"] }}
+                        </span>
+
+                        <span class="brief-support-timing">
+                            {{ asset["support_timing"] }}
+                        </span>
+                    </div>
+
+                    <h3>{{ asset["asset_name"] }}</h3>
+
+                    <p class="brief-asset-meta">
+                        {{ asset["site_name"] }}
+                        <span aria-hidden="true">•</span>
+                        {{ asset["asset_type"] }}
+                    </p>
+
+                    <div class="brief-asset-details">
+                        <span>
+                            Replacement cost
+                            <strong>{{ asset["replacement_cost"] }}</strong>
+                        </span>
+
+                        <span>
+                            Criticality
+                            <strong>{{ asset["criticality"] }} / 5</strong>
+                        </span>
+                    </div>
+
+                    <p class="brief-asset-note">
+                        {{ asset["notes"] }}
+                    </p>
+                </article>
+                {% endfor %}
+            </div>
+        </article>
+    </section>
+
+    <section class="brief-content-grid">
+        <article class="brief-panel">
+            <div class="brief-panel-heading">
+                <div>
+                    <p class="eyebrow">Site exposure</p>
+                    <h2>Highest exposure signals</h2>
+                </div>
+
+                <span class="brief-panel-label">
+                    Lifecycle and risk inputs combined
+                </span>
+            </div>
+
+            <div class="brief-site-list">
+                {% for site in brief["highest_exposure_sites"] %}
+                <article class="brief-site-card">
+                    <div class="brief-site-topline">
+                        <span
+                            class="exposure-label {{ site['exposure_class'] }}"
+                        >
+                            {{ site["exposure_label"] }}
+                        </span>
+
+                        <strong>{{ site["exposure_score"] }}</strong>
+                    </div>
+
+                    <h3>{{ site["site_name"] }}</h3>
+                    <p>{{ site["region"] }}</p>
+
+                    <div class="brief-exposure-track">
+                        <span
+                            class="brief-exposure-fill {{ site['exposure_class'] }}"
+                            style="width: {{ site['exposure_score'] }}%;"
+                        ></span>
+                    </div>
+
+                    <div class="brief-site-details">
+                        <span>
+                            <strong>{{ site["asset_count"] }}</strong>
+                            lifecycle assets
+                        </span>
+
+                        <span>
+                            <strong>{{ site["risk_count"] }}</strong>
+                            linked risks
+                        </span>
+                    </div>
+
+                    <p class="brief-site-note">
+                        {{ site["operational_note"] }}
+                    </p>
+                </article>
+                {% endfor %}
+            </div>
+        </article>
+
+        <article class="brief-panel">
+            <div class="brief-panel-heading">
+                <div>
+                    <p class="eyebrow">Governance activity</p>
+                    <h2>Recent decision events</h2>
+                </div>
+
+                <span class="brief-panel-label">
+                    Newest records first
+                </span>
+            </div>
+
+            <div class="brief-decision-list">
+                {% for record in brief["recent_decisions"] %}
+                <article class="brief-decision-card">
+                    <div class="brief-decision-topline">
+                        <span
+                            class="audit-status {{ record['status_class'] }}"
+                        >
+                            {{ record["decision_status"] }}
+                        </span>
+
+                        <time>{{ record["created_at"] }}</time>
+                    </div>
+
+                    <h3>{{ record["action"] }}</h3>
+
+                    <p class="brief-decision-project">
+                        {{ record["project_title"] }}
+                    </p>
+
+                    <p class="brief-decision-note">
+                        {{ record["notes"] }}
+                    </p>
+
+                    <p class="brief-decision-owner">
+                        Recorded by
+                        <strong>{{ record["decided_by"] }}</strong>
+                    </p>
+                </article>
+                {% endfor %}
+            </div>
+        </article>
+    </section>
+
+    <section class="brief-closing-note">
+        <p class="eyebrow">Operational decisions supported</p>
+
+        <div class="brief-closing-grid">
+            <div>
+                <span>01</span>
+                <h3>Sequence critical investments</h3>
+                <p>
+                    Compare leadership priorities with lifecycle urgency,
+                    site exposure, and available funding capacity.
+                </p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>Make tradeoffs transparent</h3>
+                <p>
+                    Show which initiatives fit in the budget scenario and
+                    which must be deferred or reviewed later.
+                </p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>Preserve decision rationale</h3>
+                <p>
+                    Retain a clear decision history that connects each
+                    project outcome to a recorded business rationale.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <p>
+            Meridian Portfolio Studio is a fictional portfolio project.
+            All organizations, sites, budgets, technology assets, risks,
+            project decisions, and planning scenarios are illustrative.
+        </p>
+    </footer>
+</main>
+{% endblock %}

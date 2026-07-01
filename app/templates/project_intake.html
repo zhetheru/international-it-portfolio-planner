@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="intake-page">
+    <header class="intake-header">
+        <a class="back-link" href="/">← Return to portfolio workspace</a>
+
+        <div class="intake-brand">
+            <span class="intake-brand-mark">M</span>
+            <span>Meridian Portfolio Studio</span>
+        </div>
+    </header>
+
+    <section class="intake-layout">
+        <article class="intake-introduction">
+            <p class="eyebrow">Technology project intake</p>
+
+            <h1>Propose a new initiative.</h1>
+
+            <p>
+                Capture a fictional technology investment request for
+                leadership review. Meridian will include the initiative in
+                the active planning scenario and calculate its priority
+                recommendation when the dashboard reloads.
+            </p>
+
+            <div class="intake-guidance">
+                <strong>How Meridian evaluates proposals</strong>
+
+                <ul>
+                    <li>Mission impact</li>
+                    <li>Lifecycle urgency</li>
+                    <li>Site criticality</li>
+                    <li>Cost efficiency</li>
+                    <li>Implementation feasibility</li>
+                </ul>
+            </div>
+
+            <p class="intake-disclaimer">
+                All data entered into this local portfolio project should be
+                fictional and illustrative.
+            </p>
+        </article>
+
+        <article class="intake-form-card">
+            <div class="form-heading">
+                <p class="eyebrow">New portfolio record</p>
+                <h2>Initiative details</h2>
+            </div>
+
+            <form action="/projects/new" method="post">
+                <div class="form-field full-width">
+                    <label for="title">Initiative title</label>
+
+                    <input
+                        id="title"
+                        name="title"
+                        type="text"
+                        placeholder="Example: Aurora Collaboration Resilience Upgrade"
+                        required
+                    >
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="site_id">Operating site</label>
+
+                        <select id="site_id" name="site_id" required>
+                            {% for site in sites %}
+                            <option value="{{ site.id }}">
+                                {{ site.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="category">Investment category</label>
+
+                        <select id="category" name="category" required>
+                            <option value="Network Modernization">
+                                Network Modernization
+                            </option>
+                            <option value="Cybersecurity">
+                                Cybersecurity
+                            </option>
+                            <option value="Field Communications">
+                                Field Communications
+                            </option>
+                            <option value="Workplace Technology">
+                                Workplace Technology
+                            </option>
+                            <option value="Continuity Operations">
+                                Continuity Operations
+                            </option>
+                            <option value="Digital Services">
+                                Digital Services
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="owner_name">Project owner</label>
+
+                        <input
+                            id="owner_name"
+                            name="owner_name"
+                            type="text"
+                            placeholder="Example: Technology Planning Lead"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="target_quarter">Target quarter</label>
+
+                        <select
+                            id="target_quarter"
+                            name="target_quarter"
+                            required
+                        >
+                            <option value="Q1 FY27">Q1 FY27</option>
+                            <option value="Q2 FY27">Q2 FY27</option>
+                            <option value="Q3 FY27">Q3 FY27</option>
+                            <option value="Q4 FY27">Q4 FY27</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="estimated_cost_usd">
+                        Estimated cost in U.S. dollars
+                    </label>
+
+                    <input
+                        id="estimated_cost_usd"
+                        name="estimated_cost_usd"
+                        type="number"
+                        min="1000"
+                        step="1000"
+                        placeholder="250000"
+                        required
+                    >
+                </div>
+
+                <div class="assessment-grid">
+                    <div class="form-field">
+                        <label for="mission_impact">Mission impact</label>
+
+                        <select
+                            id="mission_impact"
+                            name="mission_impact"
+                            required
+                        >
+                            <option value="1">1 — Limited</option>
+                            <option value="2">2 — Low</option>
+                            <option value="3" selected>3 — Moderate</option>
+                            <option value="4">4 — High</option>
+                            <option value="5">5 — Critical</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="lifecycle_urgency">
+                            Lifecycle urgency
+                        </label>
+
+                        <select
+                            id="lifecycle_urgency"
+                            name="lifecycle_urgency"
+                            required
+                        >
+                            <option value="1">1 — Long-term</option>
+                            <option value="2">2 — Planned</option>
+                            <option value="3" selected>3 — Moderate</option>
+                            <option value="4">4 — Near-term</option>
+                            <option value="5">5 — Immediate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="implementation_risk">
+                            Implementation risk
+                        </label>
+
+                        <select
+                            id="implementation_risk"
+                            name="implementation_risk"
+                            required
+                        >
+                            <option value="1">1 — Minimal</option>
+                            <option value="2">2 — Low</option>
+                            <option value="3" selected>3 — Moderate</option>
+                            <option value="4">4 — Elevated</option>
+                            <option value="5">5 — High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="cost_efficiency">Cost efficiency</label>
+
+                        <select
+                            id="cost_efficiency"
+                            name="cost_efficiency"
+                            required
+                        >
+                            <option value="1">1 — Limited</option>
+                            <option value="2">2 — Low</option>
+                            <option value="3" selected>3 — Moderate</option>
+                            <option value="4">4 — Strong</option>
+                            <option value="5">5 — Exceptional</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="description">Business case summary</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Describe the fictional operational need, expected benefit, and why the initiative should be considered."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <a class="button button-secondary" href="/">
+                        Cancel
+                    </a>
+
+                    <button class="button button-primary" type="submit">
+                        Add initiative to scenario
+                    </button>
+                </div>
+            </form>
+        </article>
+    </section>
+</main>
+{% endblock %}

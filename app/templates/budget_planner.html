@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="budget-page">
+    <header class="intake-header">
+        <a class="back-link" href="/">← Return to portfolio workspace</a>
+
+        <div class="review-header-actions">
+            <a class="button button-secondary" href="/review">
+                Open review board
+            </a>
+
+            <a class="button button-secondary" href="/audit">
+                View audit trail
+            </a>
+
+            <div class="intake-brand">
+                <span class="intake-brand-mark">M</span>
+                <span>Meridian Portfolio Studio</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="budget-hero">
+        <div>
+            <p class="eyebrow">Funding simulation workspace</p>
+
+            <h1>Budget Scenario Planner</h1>
+
+            <p>
+                Test how a fictional annual planning envelope affects which
+                technology initiatives can be funded, sequenced, or deferred.
+            </p>
+        </div>
+
+        <div class="budget-hero-note">
+            <span class="budget-hero-note-label">Scenario principle</span>
+
+            <strong>
+                Leadership decisions guide sequencing. Budget determines fit.
+            </strong>
+
+            <p>
+                Meridian orders initiatives by recorded leadership status,
+                then uses the explainable priority score to sequence projects
+                within the selected fictional planning budget.
+            </p>
+        </div>
+    </section>
+
+    <section class="budget-control-panel">
+        <div>
+            <p class="eyebrow">Scenario controls</p>
+            <h2>Set a fictional planning budget</h2>
+        </div>
+
+        <form action="/budget" method="get" class="budget-form">
+            <div class="form-field budget-input-field">
+                <label for="planning_budget_usd">
+                    Annual planning envelope in U.S. dollars
+                </label>
+
+                <input
+                    id="planning_budget_usd"
+                    name="planning_budget_usd"
+                    type="number"
+                    min="100000"
+                    step="50000"
+                    value="{{ budget_scenario['planning_budget_usd'] }}"
+                    required
+                >
+            </div>
+
+            <button class="button button-primary" type="submit">
+                Recalculate scenario
+            </button>
+        </form>
+
+        <p class="budget-control-note">
+            Suggested constrained scenario: enter <strong>1000000</strong> to
+            simulate a $1.00M planning envelope.
+        </p>
+    </section>
+
+    <section class="budget-metric-grid" aria-label="Budget scenario summary">
+        <article class="budget-metric-card">
+            <p>Planning envelope</p>
+            <strong>{{ budget_scenario["planning_budget"] }}</strong>
+            <span>Selected fictional annual budget</span>
+        </article>
+
+        <article class="budget-metric-card">
+            <p>Funded in scenario</p>
+            <strong>{{ budget_scenario["total_funded"] }}</strong>
+            <span>
+                {{ budget_scenario["funded_count"] }}
+                initiatives fit within the scenario
+            </span>
+        </article>
+
+        <article class="budget-metric-card">
+            <p>Remaining capacity</p>
+            <strong>{{ budget_scenario["remaining_budget"] }}</strong>
+            <span>Budget not yet allocated</span>
+        </article>
+
+        <article class="budget-metric-card">
+            <p>Not funded</p>
+            <strong>{{ budget_scenario["total_unfunded"] }}</strong>
+            <span>
+                {{ budget_scenario["unfunded_count"] }}
+                initiatives deferred or outside the scenario
+            </span>
+        </article>
+    </section>
+
+    <section class="budget-content-grid">
+        <article class="budget-panel">
+            <div class="budget-panel-heading">
+                <div>
+                    <p class="eyebrow">Funding queue</p>
+                    <h2>Funded in this scenario</h2>
+                </div>
+
+                <span class="scenario-label scenario-funded">
+                    {{ budget_scenario["funded_count"] }} funded
+                </span>
+            </div>
+
+            {% if budget_scenario["funded_projects"] %}
+            <div class="budget-project-list">
+                {% for project in budget_scenario["funded_projects"] %}
+                <article class="budget-project-card">
+                    <div class="budget-project-topline">
+                        <span class="budget-project-rank">
+                            {{ "%02d" | format(loop.index) }}
+                        </span>
+
+                        <span
+                            class="scenario-label {{ project['scenario_status_class'] }}"
+                        >
+                            {{ project["scenario_status"] }}
+                        </span>
+                    </div>
+
+                    <h3>{{ project["title"] }}</h3>
+
+                    <p class="budget-project-meta">
+                        {{ project["site_name"] }}
+                        <span aria-hidden="true">•</span>
+                        {{ project["category"] }}
+                    </p>
+
+                    <div class="budget-project-details">
+                        <span>
+                            Recorded decision:
+                            <strong>{{ project["decision_status"] }}</strong>
+                        </span>
+
+                        <span>
+                            Priority score:
+                            <strong>{{ project["priority_score"] }}</strong>
+                        </span>
+
+                        <span>
+                            Cost:
+                            <strong>{{ project["estimated_cost"] }}</strong>
+                        </span>
+                    </div>
+
+                    <p class="budget-project-reason">
+                        {{ project["engine_reason"] }}
+                    </p>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="budget-empty-state">
+                <h3>No initiatives fit within this scenario.</h3>
+                <p>
+                    Increase the fictional planning budget or revisit project
+                    decisions in the Portfolio Review Board.
+                </p>
+            </div>
+            {% endif %}
+        </article>
+
+        <article class="budget-panel">
+            <div class="budget-panel-heading">
+                <div>
+                    <p class="eyebrow">Sequencing queue</p>
+                    <h2>Not funded in this scenario</h2>
+                </div>
+
+                <span class="scenario-label scenario-unfunded">
+                    {{ budget_scenario["unfunded_count"] }} not funded
+                </span>
+            </div>
+
+            {% if budget_scenario["unfunded_projects"] %}
+            <div class="budget-project-list">
+                {% for project in budget_scenario["unfunded_projects"] %}
+                <article class="budget-project-card budget-project-card-muted">
+                    <div class="budget-project-topline">
+                        <span class="budget-project-rank">
+                            {{ "%02d" | format(loop.index) }}
+                        </span>
+
+                        <span
+                            class="scenario-label {{ project['scenario_status_class'] }}"
+                        >
+                            {{ project["scenario_status"] }}
+                        </span>
+                    </div>
+
+                    <h3>{{ project["title"] }}</h3>
+
+                    <p class="budget-project-meta">
+                        {{ project["site_name"] }}
+                        <span aria-hidden="true">•</span>
+                        {{ project["category"] }}
+                    </p>
+
+                    <div class="budget-project-details">
+                        <span>
+                            Recorded decision:
+                            <strong>{{ project["decision_status"] }}</strong>
+                        </span>
+
+                        <span>
+                            Priority score:
+                            <strong>{{ project["priority_score"] }}</strong>
+                        </span>
+
+                        <span>
+                            Cost:
+                            <strong>{{ project["estimated_cost"] }}</strong>
+                        </span>
+                    </div>
+
+                    <p class="budget-project-reason">
+                        {{ project["engine_reason"] }}
+                    </p>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="budget-empty-state">
+                <h3>All eligible initiatives fit within this scenario.</h3>
+                <p>
+                    Reduce the fictional planning budget to explore
+                    sequencing tradeoffs.
+                </p>
+            </div>
+            {% endif %}
+        </article>
+    </section>
+
+    <section class="budget-method-panel">
+        <p class="eyebrow">How this simulation works</p>
+
+        <div class="budget-method-grid">
+            <div>
+                <span>01</span>
+                <h3>Use leadership status first</h3>
+                <p>
+                    Fund Next and Recommended initiatives are considered
+                    before Under Review, Proposed, and Deferred work.
+                </p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>Use the priority engine second</h3>
+                <p>
+                    Within each decision group, Meridian ranks projects by
+                    explainable priority score.
+                </p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>Check budget fit</h3>
+                <p>
+                    Each project is funded only when its full fictional cost
+                    fits inside the remaining scenario budget.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <p>
+            Meridian Portfolio Studio is a fictional portfolio project.
+            All budgets, projects, investment decisions, and funding
+            scenarios are illustrative.
+        </p>
+    </footer>
+</main>
+{% endblock %}

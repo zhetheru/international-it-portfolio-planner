@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="review-board-page">
+    <header class="intake-header">
+        <a class="back-link" href="/">← Return to portfolio workspace</a>
+
+        <div class="review-header-actions">
+            <a class="button button-secondary" href="/audit">
+                View audit trail
+            </a>
+
+            <div class="intake-brand">
+                <span class="intake-brand-mark">M</span>
+                <span>Meridian Portfolio Studio</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="review-hero">
+        <div>
+            <p class="eyebrow">Leadership decision workspace</p>
+
+            <h1>Portfolio Review Board</h1>
+
+            <p>
+                Compare fictional technology initiatives, review their
+                explainable priority signals, and record funding decisions
+                for the active Meridian planning scenario.
+            </p>
+        </div>
+
+        <div class="review-hero-note">
+            <span class="review-hero-note-label">Decision principle</span>
+
+            <strong>
+                The engine recommends. Leadership decides.
+            </strong>
+
+            <p>
+                Meridian keeps the rule-based priority signal separate from
+                the current leadership decision so decisions remain
+                transparent and auditable.
+            </p>
+        </div>
+    </section>
+
+    <section class="review-metric-grid" aria-label="Review board metrics">
+        <article class="review-metric-card">
+            <p>Total initiatives</p>
+            <strong>{{ review_board["metrics"]["total_projects"] }}</strong>
+            <span>Fictional projects in the active scenario</span>
+        </article>
+
+        <article class="review-metric-card">
+            <p>Fund next</p>
+            <strong>{{ review_board["metrics"]["fund_next"] }}</strong>
+            <span>Projects approved for the next sequence</span>
+        </article>
+
+        <article class="review-metric-card">
+            <p>Recommended</p>
+            <strong>{{ review_board["metrics"]["recommended"] }}</strong>
+            <span>Projects elevated for leadership attention</span>
+        </article>
+
+        <article class="review-metric-card">
+            <p>Under review</p>
+            <strong>{{ review_board["metrics"]["under_review"] }}</strong>
+            <span>Projects requiring further validation</span>
+        </article>
+
+        <article class="review-metric-card">
+            <p>Deferred</p>
+            <strong>{{ review_board["metrics"]["deferred"] }}</strong>
+            <span>Projects sequenced behind higher priorities</span>
+        </article>
+
+        <article class="review-metric-card">
+            <p>Proposed</p>
+            <strong>{{ review_board["metrics"]["proposed"] }}</strong>
+            <span>New initiatives awaiting review</span>
+        </article>
+    </section>
+
+    <section class="review-panel">
+        <div class="review-panel-heading">
+            <div>
+                <p class="eyebrow">Active planning scenario</p>
+                <h2>{{ review_board["scenario_name"] }}</h2>
+            </div>
+
+            <span class="review-panel-label">
+                FY {{ review_board["fiscal_year"] }} portfolio review
+            </span>
+        </div>
+
+        <div class="review-project-list">
+            {% for project in review_board["projects"] %}
+            <article class="review-project-card">
+                <div class="review-project-header">
+                    <div class="review-project-heading">
+                        <span class="review-rank">
+                            {{ "%02d" | format(loop.index) }}
+                        </span>
+
+                        <div>
+                            <p class="review-project-category">
+                                {{ project["category"] }}
+                            </p>
+
+                            <h3>{{ project["title"] }}</h3>
+
+                            <p class="review-project-meta">
+                                {{ project["site_name"] }}
+                                <span aria-hidden="true">•</span>
+                                {{ project["estimated_cost"] }}
+                                <span aria-hidden="true">•</span>
+                                {{ project["target_quarter"] }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="review-project-status">
+                        <span
+                            class="review-status {{ project['status_class'] }}"
+                        >
+                            {{ project["current_status"] }}
+                        </span>
+
+                        <div class="review-priority-score">
+                            <span>Priority score</span>
+                            <strong>{{ project["priority_score"] }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-signal-grid">
+                    <div class="review-signal">
+                        <span>Mission impact</span>
+                        <strong>{{ project["mission_impact"] }} / 5</strong>
+                    </div>
+
+                    <div class="review-signal">
+                        <span>Lifecycle urgency</span>
+                        <strong>{{ project["lifecycle_urgency"] }} / 5</strong>
+                    </div>
+
+                    <div class="review-signal">
+                        <span>Implementation risk</span>
+                        <strong>{{ project["implementation_risk"] }} / 5</strong>
+                    </div>
+
+                    <div class="review-signal">
+                        <span>Cost efficiency</span>
+                        <strong>{{ project["cost_efficiency"] }} / 5</strong>
+                    </div>
+                </div>
+
+                <div class="review-explanation">
+                    <div>
+                        <p class="review-explanation-label">
+                            Engine recommendation
+                        </p>
+
+                        <span class="engine-recommendation">
+                            {{ project["engine_recommendation"] }}
+                        </span>
+                    </div>
+
+                    <p>{{ project["engine_reason"] }}</p>
+                </div>
+
+                <details class="review-details">
+                    <summary>View initiative and record decision</summary>
+
+                    <div class="review-details-content">
+                        <div class="review-description">
+                            <h4>Fictional business case</h4>
+                            <p>{{ project["description"] }}</p>
+
+                            <p class="review-owner">
+                                Project owner:
+                                <strong>{{ project["owner_name"] }}</strong>
+                            </p>
+                        </div>
+
+                        <form
+                            class="decision-form"
+                            action="/review/decision"
+                            method="post"
+                        >
+                            <input
+                                type="hidden"
+                                name="project_id"
+                                value="{{ project['id'] }}"
+                            >
+
+                            <div class="form-field">
+                                <label for="decision-status-{{ project['id'] }}">
+                                    Leadership decision
+                                </label>
+
+                                <select
+                                    id="decision-status-{{ project['id'] }}"
+                                    name="decision_status"
+                                    required
+                                >
+                                    <option
+                                        value="Fund Next"
+                                        {% if project["current_status"] == "Fund Next" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Fund Next
+                                    </option>
+
+                                    <option
+                                        value="Recommended"
+                                        {% if project["current_status"] == "Recommended" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Recommended
+                                    </option>
+
+                                    <option
+                                        value="Under Review"
+                                        {% if project["current_status"] == "Under Review" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Under Review
+                                    </option>
+
+                                    <option
+                                        value="Deferred"
+                                        {% if project["current_status"] == "Deferred" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Deferred
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="decided-by-{{ project['id'] }}">
+                                    Decision recorded by
+                                </label>
+
+                                <input
+                                    id="decided-by-{{ project['id'] }}"
+                                    name="decided_by"
+                                    type="text"
+                                    value="Portfolio Review Lead"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-field">
+                                <label for="rationale-{{ project['id'] }}">
+                                    Leadership rationale
+                                </label>
+
+                                <textarea
+                                    id="rationale-{{ project['id'] }}"
+                                    name="rationale"
+                                    rows="4"
+                                    placeholder="Record the fictional leadership rationale for this decision."
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <button class="button button-primary" type="submit">
+                                Record decision
+                            </button>
+                        </form>
+                    </div>
+                </details>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <p>
+            Meridian Portfolio Studio is a fictional portfolio project.
+            All investment decisions, budgets, sites, and operational
+            scenarios are illustrative.
+        </p>
+    </footer>
+</main>
+{% endblock %}
